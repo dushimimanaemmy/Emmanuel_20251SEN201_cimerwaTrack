@@ -1,0 +1,20 @@
+/*
+-- Name: DUSHIMIMANA Emmanuel
+-- Student ID: 20251SEN201
+-- Group: MON
+-- Project: CIMERWA Cement Dealer Stock Reconciliation
+-- Phase III: Create Project PDB
+*/
+
+SELECT NAME, LOG_MODE
+FROM V$DATABASE;
+
+ARCHIVE LOG LIST;
+
+SELECT NAME,
+       ROUND(SPACE_LIMIT / 1024 / 1024, 2) AS LIMIT_MB,
+       ROUND(SPACE_USED / 1024 / 1024, 2) AS USED_MB
+FROM V$RECOVERY_FILE_DEST;
+
+SELECT LOG_MODE
+FROM V$DATABASE;
