@@ -48,5 +48,5 @@ This system provides an Oracle PL/SQL database solution that enforces an unbroke
 ## 7. Phase 0 Deliverable Links
 - [Research Log](docs/research/research_log.docx)
 - [Project Proposal (2-Page)](docs/proposal/project_proposal.pdf)
-- [Presentation Slides (12 Slides)](docs/presentation/presentation_slides.pptx)
+- [Presentation Slides (12 Slides)](docs/presentation/CIMERWA_Stock_Integrity_Presentation.pptx)
 - [Benchmark Data Overview](data/data_source_description.md)
