@@ -104,7 +104,9 @@ https://viewer.diagrams.net/?tags=%7B%7D\&lightbox=1\&viewer-ui=classic\&highlig
 * \[Raw dataset:](data/raw/Cement_dealer_raw.XLS)
 * \[Dataset Card:](data/raw/Dataset Card.XLS)
 * \[Normalization Steps:](docs/design/normalization.md)
-* \[Data dictionary:](docs/design/data_dictionary.md) 
+* \[Data dictionary:](docs/design/data_dictionary.md)
+
+   [Research Log](docs/research/research_log.md)
 
 * \[ERD:](docs/design/ERD.PNG)
 \---
@@ -123,4 +125,5 @@ https://viewer.diagrams.net/?tags=%7B%7D\&lightbox=1\&viewer-ui=classic\&highlig
 * \[Updated ERD:]()
 * \[Data Dictionary:]() 
 * \[Screenshots:](screenshots/)
+  
 
