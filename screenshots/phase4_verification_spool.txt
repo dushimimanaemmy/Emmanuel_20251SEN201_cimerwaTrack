@@ -1,0 +1,765 @@
+============================================================================
+PHASE IV MASTER EXECUTION STARTED (PDB: MON_20251SEN201_EMMANUEL_CD_DB)
+============================================================================
+====================================================================
+Phase IV - Task 3.1: Verify PDB & Session Context
+====================================================================
+
+Session User           Pluggable Database (PDB)                                                                                                                                     
+---------------------- --------------------------------                                                                                                                             
+EMMANUEL_ADMIN         MON_20251SEN201_EMMANUEL_CD_DB                                                                                                                               
+
+====================================================================
+Cleaning up prior tables/views if re-running (child-to-parent order)
+====================================================================
+Dropped existing VIEW: vw_dispatch_custody_report                                                                                                                                   
+Dropped existing VIEW: vw_dealer_monthly_sales_summary                                                                                                                              
+Dropped existing VIEW: vw_audit_security_readonly                                                                                                                                   
+Dropped existing VIEW: vw_active_dealers_entry                                                                                                                                      
+Dropped existing TABLE: AUDIT_LOG                                                                                                                                                   
+Dropped existing TABLE: MONTHLY_RECONCILIATION                                                                                                                                      
+Dropped existing TABLE: DAILY_SALES                                                                                                                                                 
+Dropped existing TABLE: STOCK_RECEIPTS                                                                                                                                              
+Dropped existing TABLE: DISPATCH_ORDERS                                                                                                                                             
+Dropped existing TABLE: CEMENT_PRODUCTS                                                                                                                                             
+Dropped existing TABLE: DEALER                                                                                                                                                      
+
+PL/SQL procedure successfully completed.
+
+====================================================================
+Creating PARENT Tables First (DEALER, CEMENT_PRODUCTS)
+====================================================================
+
+Table created.
+
+
+Table created.
+
+====================================================================
+Creating CHILD Tables (Transactions, Reconciliation & Audit Trail)
+====================================================================
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+====================================================================
+Verifying Created Tables & Tablespace Assignment
+====================================================================
+
+Table Name                 Tablespace                                                                                                                                               
+-------------------------- ------------------                                                                                                                                       
+AUDIT_LOG                  CIMERWA_DATA                                                                                                                                             
+CEMENT_PRODUCTS            CIMERWA_DATA                                                                                                                                             
+DAILY_SALES                CIMERWA_DATA                                                                                                                                             
+DEALER                     CIMERWA_DATA                                                                                                                                             
+DISPATCH_ORDERS            CIMERWA_DATA                                                                                                                                             
+MONTHLY_RECONCILIATION     CIMERWA_DATA                                                                                                                                             
+STOCK_RECEIPTS             CIMERWA_DATA                                                                                                                                             
+
+7 rows selected.
+
+====================================================================
+Phase IV - Task 3.2 & Task 4: Applying Named Constraints
+====================================================================
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+====================================================================
+Verifying All Named Constraints (Name, Type, Table, Status, Validated)
+====================================================================
+
+Constraint Name                Type   Table Name               Delete Rule  Status     Validated                                                                                    
+------------------------------ ------ ------------------------ ------------ ---------- ------------                                                                                 
+PK_AUDIT_LOG                   P      AUDIT_LOG                             ENABLED    VALIDATED                                                                                    
+FK_AUDIT_DISPATCH              R      AUDIT_LOG                SET NULL     ENABLED    VALIDATED                                                                                    
+CK_AUDIT_OPERATION             C      AUDIT_LOG                             ENABLED    VALIDATED                                                                                    
+NN_AUDIT_ACTION_TYPE           C      AUDIT_LOG                             ENABLED    VALIDATED                                                                                    
+NN_AUDIT_ID                    C      AUDIT_LOG                             ENABLED    VALIDATED                                                                                    
+NN_AUDIT_NEW_VALUE             C      AUDIT_LOG                             ENABLED    VALIDATED                                                                                    
+NN_AUDIT_OPERATION             C      AUDIT_LOG                             ENABLED    VALIDATED                                                                                    
+NN_AUDIT_RECORD_ID             C      AUDIT_LOG                             ENABLED    VALIDATED                                                                                    
+NN_AUDIT_TABLE_NAME            C      AUDIT_LOG                             ENABLED    VALIDATED                                                                                    
+NN_AUDIT_TIMESTAMP             C      AUDIT_LOG                             ENABLED    VALIDATED                                                                                    
+NN_AUDIT_USERNAME              C      AUDIT_LOG                             ENABLED    VALIDATED                                                                                    
+PK_CEMENT_PRODUCTS             P      CEMENT_PRODUCTS                       ENABLED    VALIDATED                                                                                    
+UQ_CEMENT_PRODUCTS_GRADE       U      CEMENT_PRODUCTS                       ENABLED    VALIDATED                                                                                    
+UQ_CEMENT_PRODUCTS_NAME        U      CEMENT_PRODUCTS                       ENABLED    VALIDATED                                                                                    
+CK_CEMENT_PRODUCTS_WEIGHT      C      CEMENT_PRODUCTS                       ENABLED    VALIDATED                                                                                    
+NN_PROD_GRADE_CODE             C      CEMENT_PRODUCTS                       ENABLED    VALIDATED                                                                                    
+NN_PROD_ID                     C      CEMENT_PRODUCTS                       ENABLED    VALIDATED                                                                                    
+NN_PROD_TYPE_NAME              C      CEMENT_PRODUCTS                       ENABLED    VALIDATED                                                                                    
+NN_PROD_WEIGHT                 C      CEMENT_PRODUCTS                       ENABLED    VALIDATED                                                                                    
+PK_DAILY_SALES                 P      DAILY_SALES                           ENABLED    VALIDATED                                                                                    
+FK_SALES_DEALER                R      DAILY_SALES              NO ACTION    ENABLED    VALIDATED                                                                                    
+FK_SALES_PRODUCT               R      DAILY_SALES              NO ACTION    ENABLED    VALIDATED                                                                                    
+CK_SALES_BAGS_SOLD             C      DAILY_SALES                           ENABLED    VALIDATED                                                                                    
+CK_SALES_PROMO_COST            C      DAILY_SALES                           ENABLED    VALIDATED                                                                                    
+CK_SALES_TOTAL_CASH            C      DAILY_SALES                           ENABLED    VALIDATED                                                                                    
+CK_SALES_UNIT_PRICE            C      DAILY_SALES                           ENABLED    VALIDATED                                                                                    
+NN_SALE_BAGS_SOLD              C      DAILY_SALES                           ENABLED    VALIDATED                                                                                    
+NN_SALE_DATE                   C      DAILY_SALES                           ENABLED    VALIDATED                                                                                    
+NN_SALE_DEALER_ID              C      DAILY_SALES                           ENABLED    VALIDATED                                                                                    
+NN_SALE_ID                     C      DAILY_SALES                           ENABLED    VALIDATED                                                                                    
+NN_SALE_PRODUCT_ID             C      DAILY_SALES                           ENABLED    VALIDATED                                                                                    
+NN_SALE_PROMO_COST             C      DAILY_SALES                           ENABLED    VALIDATED                                                                                    
+NN_SALE_TOTAL_CASH             C      DAILY_SALES                           ENABLED    VALIDATED                                                                                    
+NN_SALE_UNIT_PRICE             C      DAILY_SALES                           ENABLED    VALIDATED                                                                                    
+PK_DEALER                      P      DEALER                                ENABLED    VALIDATED                                                                                    
+UQ_DEALER_NAME                 U      DEALER                                ENABLED    VALIDATED                                                                                    
+CK_DEALER_OFFICIAL_PRICE       C      DEALER                                ENABLED    VALIDATED                                                                                    
+CK_DEALER_STATUS               C      DEALER                                ENABLED    VALIDATED                                                                                    
+NN_DEALER_DISTRICT             C      DEALER                                ENABLED    VALIDATED                                                                                    
+NN_DEALER_ID                   C      DEALER                                ENABLED    VALIDATED                                                                                    
+NN_DEALER_NAME                 C      DEALER                                ENABLED    VALIDATED                                                                                    
+NN_DEALER_PRICE                C      DEALER                                ENABLED    VALIDATED                                                                                    
+NN_DEALER_STATUS               C      DEALER                                ENABLED    VALIDATED                                                                                    
+PK_DISPATCH_ORDERS             P      DISPATCH_ORDERS                       ENABLED    VALIDATED                                                                                    
+FK_DISPATCH_DEALER             R      DISPATCH_ORDERS          NO ACTION    ENABLED    VALIDATED                                                                                    
+FK_DISPATCH_PRODUCT            R      DISPATCH_ORDERS          NO ACTION    ENABLED    VALIDATED                                                                                    
+UQ_DISPATCH_ORDERS_CODE        U      DISPATCH_ORDERS                       ENABLED    VALIDATED                                                                                    
+CK_DISPATCH_QTY                C      DISPATCH_ORDERS                       ENABLED    VALIDATED                                                                                    
+CK_DISPATCH_TRANSPORT_COST     C      DISPATCH_ORDERS                       ENABLED    VALIDATED                                                                                    
+NN_DISP_CODE                   C      DISPATCH_ORDERS                       ENABLED    VALIDATED                                                                                    
+NN_DISP_DATE                   C      DISPATCH_ORDERS                       ENABLED    VALIDATED                                                                                    
+NN_DISP_DEALER_ID              C      DISPATCH_ORDERS                       ENABLED    VALIDATED                                                                                    
+NN_DISP_DRIVER_ID              C      DISPATCH_ORDERS                       ENABLED    VALIDATED                                                                                    
+NN_DISP_ID                     C      DISPATCH_ORDERS                       ENABLED    VALIDATED                                                                                    
+NN_DISP_PRODUCT_ID             C      DISPATCH_ORDERS                       ENABLED    VALIDATED                                                                                    
+NN_DISP_QTY                    C      DISPATCH_ORDERS                       ENABLED    VALIDATED                                                                                    
+NN_DISP_TRANSPORT_COST         C      DISPATCH_ORDERS                       ENABLED    VALIDATED                                                                                    
+NN_DISP_TRUCK_PLATE            C      DISPATCH_ORDERS                       ENABLED    VALIDATED                                                                                    
+PK_MONTHLY_RECONCILIATION      P      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+FK_RECON_DEALER                R      MONTHLY_RECONCILIATION   NO ACTION    ENABLED    VALIDATED                                                                                    
+UQ_RECON_DEALER_MONTH          U      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+CK_RECON_BANK_DEPOSIT          C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+CK_RECON_MONTH_FMT             C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+CK_RECON_OPENING_STOCK         C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+CK_RECON_PHYSICAL_COUNT        C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+CK_RECON_STATUS                C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+CK_RECON_TOTAL_RECEIVED        C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+CK_RECON_TOTAL_SOLD            C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+NN_RECON_BANK_DEP              C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+NN_RECON_DEALER_ID             C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+NN_RECON_ID                    C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+NN_RECON_MONTH                 C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+NN_RECON_OPEN_STOCK            C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+NN_RECON_PHYS_CNT              C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+NN_RECON_REV_GAP               C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+NN_RECON_STATUS                C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+NN_RECON_STOCK_GAP             C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+NN_RECON_TOT_REC               C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+NN_RECON_TOT_SOLD              C      MONTHLY_RECONCILIATION                ENABLED    VALIDATED                                                                                    
+PK_STOCK_RECEIPTS              P      STOCK_RECEIPTS                        ENABLED    VALIDATED                                                                                    
+FK_RECEIPT_DISPATCH            R      STOCK_RECEIPTS           CASCADE      ENABLED    VALIDATED                                                                                    
+CK_RECEIPTS_DELIVERY_DAYS      C      STOCK_RECEIPTS                        ENABLED    VALIDATED                                                                                    
+CK_RECEIPTS_RECEIVED_QTY       C      STOCK_RECEIPTS                        ENABLED    VALIDATED                                                                                    
+CK_RECEIPTS_THEFT_FLAG         C      STOCK_RECEIPTS                        ENABLED    VALIDATED                                                                                    
+NN_REC_DATE                    C      STOCK_RECEIPTS                        ENABLED    VALIDATED                                                                                    
+NN_REC_DELIVERY_DAYS           C      STOCK_RECEIPTS                        ENABLED    VALIDATED                                                                                    
+NN_REC_DISPATCH_ID             C      STOCK_RECEIPTS                        ENABLED    VALIDATED                                                                                    
+NN_REC_ID                      C      STOCK_RECEIPTS                        ENABLED    VALIDATED                                                                                    
+NN_REC_QTY                     C      STOCK_RECEIPTS                        ENABLED    VALIDATED                                                                                    
+NN_REC_RECEIVER_ID             C      STOCK_RECEIPTS                        ENABLED    VALIDATED                                                                                    
+NN_REC_THEFT_FLAG              C      STOCK_RECEIPTS                        ENABLED    VALIDATED                                                                                    
+
+91 rows selected.
+
+====================================================================
+Checking for any system-generated SYS_C% constraint names (expect 0):
+====================================================================
+
+SYSTEM_GENERATED_COUNT                                                                                                                                                              
+----------------------                                                                                                                                                              
+                     0                                                                                                                                                              
+
+====================================================================
+Phase IV - Task 5.1: EXPLAIN PLAN BEFORE Adding Composite Sales Index
+(Measured on DAILY_SALES before idx_daily_sales_dealer_date exists)
+====================================================================
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 858193045                                                                                                                                                          
+                                                                                                                                                                                    
+-------------------------------------------------------                                                                                                                             
+| Id  | Operation          | Name        | Cost (%CPU)|                                                                                                                             
+-------------------------------------------------------                                                                                                                             
+|   0 | SELECT STATEMENT   |             |     3  (34)|                                                                                                                             
+|   1 |  SORT ORDER BY     |             |     3  (34)|                                                                                                                             
+|   2 |   TABLE ACCESS FULL| DAILY_SALES |     2   (0)|                                                                                                                             
+-------------------------------------------------------                                                                                                                             
+
+9 rows selected.
+
+====================================================================
+Phase IV - Task 5.2: Creating Foreign-Key, Composite & Function Indexes
+All indexes placed in TABLESPACE CIMERWA_IDX
+====================================================================
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+====================================================================
+Phase IV - Task 5.3: EXPLAIN PLAN AFTER Adding Composite Index
+(Re-run after stats refresh once data is loaded via 07_load_tables.sql,
+and immediately visible right here as index range scan)
+====================================================================
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 3958576877                                                                                                                                                         
+                                                                                                                                                                                    
+--------------------------------------------------------------------------------                                                                                                    
+| Id  | Operation                   | Name                        | Cost (%CPU)|                                                                                                    
+--------------------------------------------------------------------------------                                                                                                    
+|   0 | SELECT STATEMENT            |                             |     0   (0)|                                                                                                    
+|   1 |  TABLE ACCESS BY INDEX ROWID| DAILY_SALES                 |     0   (0)|                                                                                                    
+|   2 |   INDEX RANGE SCAN          | IDX_DAILY_SALES_DEALER_DATE |     0   (0)|                                                                                                    
+--------------------------------------------------------------------------------                                                                                                    
+
+9 rows selected.
+
+====================================================================
+Verifying All Indexes & Tablespace Placement (Expect CIMERWA_IDX)
+====================================================================
+
+Index Name                       Table Name               Index Type               Uniqueness   Tablespace                                                                          
+-------------------------------- ------------------------ ------------------------ ------------ ----------------                                                                    
+IDX_AUDIT_LOG_DISPATCH_ID        AUDIT_LOG                NORMAL                   NONUNIQUE    CIMERWA_IDX                                                                         
+PK_AUDIT_LOG                     AUDIT_LOG                NORMAL                   UNIQUE       CIMERWA_IDX                                                                         
+PK_CEMENT_PRODUCTS               CEMENT_PRODUCTS          NORMAL                   UNIQUE       CIMERWA_IDX                                                                         
+UQ_CEMENT_PRODUCTS_GRADE         CEMENT_PRODUCTS          NORMAL                   UNIQUE       CIMERWA_IDX                                                                         
+UQ_CEMENT_PRODUCTS_NAME          CEMENT_PRODUCTS          NORMAL                   UNIQUE       CIMERWA_IDX                                                                         
+IDX_DAILY_SALES_DEALER_DATE      DAILY_SALES              NORMAL                   NONUNIQUE    CIMERWA_IDX                                                                         
+IDX_DAILY_SALES_DEALER_ID        DAILY_SALES              NORMAL                   NONUNIQUE    CIMERWA_IDX                                                                         
+IDX_DAILY_SALES_PRODUCT_ID       DAILY_SALES              NORMAL                   NONUNIQUE    CIMERWA_IDX                                                                         
+PK_DAILY_SALES                   DAILY_SALES              NORMAL                   UNIQUE       CIMERWA_IDX                                                                         
+IDX_DEALER_UPPER_DISTRICT        DEALER                   FUNCTION-BASED NORMAL    NONUNIQUE    CIMERWA_IDX                                                                         
+PK_DEALER                        DEALER                   NORMAL                   UNIQUE       CIMERWA_IDX                                                                         
+UQ_DEALER_NAME                   DEALER                   NORMAL                   UNIQUE       CIMERWA_IDX                                                                         
+IDX_DISPATCH_ORDERS_DEALER_ID    DISPATCH_ORDERS          NORMAL                   NONUNIQUE    CIMERWA_IDX                                                                         
+IDX_DISPATCH_ORDERS_DLR_DATE     DISPATCH_ORDERS          NORMAL                   NONUNIQUE    CIMERWA_IDX                                                                         
+IDX_DISPATCH_ORDERS_PRODUCT_ID   DISPATCH_ORDERS          NORMAL                   NONUNIQUE    CIMERWA_IDX                                                                         
+PK_DISPATCH_ORDERS               DISPATCH_ORDERS          NORMAL                   UNIQUE       CIMERWA_IDX                                                                         
+UQ_DISPATCH_ORDERS_CODE          DISPATCH_ORDERS          NORMAL                   UNIQUE       CIMERWA_IDX                                                                         
+IDX_MONTHLY_RECON_DEALER_ID      MONTHLY_RECONCILIATION   NORMAL                   NONUNIQUE    CIMERWA_IDX                                                                         
+PK_MONTHLY_RECONCILIATION        MONTHLY_RECONCILIATION   NORMAL                   UNIQUE       CIMERWA_IDX                                                                         
+UQ_RECON_DEALER_MONTH            MONTHLY_RECONCILIATION   NORMAL                   UNIQUE       CIMERWA_IDX                                                                         
+IDX_STOCK_RECEIPTS_DISPATCH_ID   STOCK_RECEIPTS           NORMAL                   NONUNIQUE    CIMERWA_IDX                                                                         
+IDX_STOCK_RECEIPTS_THEFT_FLAG    STOCK_RECEIPTS           NORMAL                   NONUNIQUE    CIMERWA_IDX                                                                         
+PK_STOCK_RECEIPTS                STOCK_RECEIPTS           NORMAL                   UNIQUE       CIMERWA_IDX                                                                         
+
+23 rows selected.
+
+====================================================================
+Phase IV - Task 6: Creating Views
+====================================================================
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+====================================================================
+Verifying Created Views in USER_VIEWS
+====================================================================
+
+View Name                          Read Only                                                                                                                                        
+---------------------------------- ----------                                                                                                                                       
+VW_ACTIVE_DEALERS_ENTRY            N                                                                                                                                                
+VW_AUDIT_SECURITY_READONLY         Y                                                                                                                                                
+VW_DEALER_MONTHLY_SALES_SUMMARY    N                                                                                                                                                
+VW_DISPATCH_CUSTODY_REPORT         N                                                                                                                                                
+
+====================================================================
+Phase IV - Task 7: Creating Staging Table STG_CEMENT_RAW (All Text)
+====================================================================
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+====================================================================
+Loading 1,000 Raw Kaggle Records into STG_CEMENT_RAW ...
+====================================================================
+
+Table truncated.
+
+
+100 rows created.
+
+
+100 rows created.
+
+
+100 rows created.
+
+
+100 rows created.
+
+
+100 rows created.
+
+
+100 rows created.
+
+
+100 rows created.
+
+
+100 rows created.
+
+
+100 rows created.
+
+
+100 rows created.
+
+
+Commit complete.
+
+====================================================================
+Staging Load Verification (Expect 1,000 raw rows, 0 rejected):
+====================================================================
+
+STG_RAW_ROW_COUNT                                                                                                                                                                   
+-----------------                                                                                                                                                                   
+             1000                                                                                                                                                                   
+
+
+Row#   Raw Location   Raw Date     Raw Price  Raw Sales  Promo  Raw Cement Type                                                                                                     
+------ -------------- ------------ ---------- ---------- ------ --------------------------------------                                                                              
+1      Nice           2023-06-19   348.66     2752       No     Composite cements CEM V/A or B                                                                                      
+2      Nantes         2023-06-19   431.18     7315       No     Composite Portland Cements CEM II/A or                                                                              
+                                                                 B                                                                                                                  
+                                                                                                                                                                                    
+3      Paris          2023-06-19   227.8      2619       No     Blast furnace cements CEM III/A or B                                                                                
+4      Lyon           2023-06-19   208.7      7899       No     Portland Cements CEM I                                                                                              
+5      Lyon           2023-06-19   244.8      6266       No     Composite cements CEM V/A or B                                                                                      
+
+====================================================================
+Phase IV - Task 8: Cleaning Staging Data into STG_CEMENT_CLEAN
+====================================================================
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+
+Table created.
+
+Cleaning complete: 1000 clean rows ready.                                                                                                                                           
+
+PL/SQL procedure successfully completed.
+
+====================================================================
+Cleaning Step Audit Report (Rows Changed Per Step):
+====================================================================
+
+Step Cleaning Step                                Rows Changed Details                                                                                                              
+---- -------------------------------------------- ------------ ---------------------------------------------------------------------------                                          
+   1 Trim Whitespace (Location, Type, Promo, Date            0 Checked 1000 raw rows; trimmed leading/trailing spaces.                                                              
+     )                                                                                                                                                                              
+                                                                                                                                                                                    
+   2 Map Locations & Cement Grade Variants               1,000 Mapped 10 Kaggle cities to Rwandan dealers & 4 cement grades.                                                        
+   3 Standardize Promotion Flag (Yes/No -> Y/N)          1,000 492 rows = Y (promo active), 508 rows = N (promo_cost zeroed).                                                       
+   4 Convert Dates & Numerics + Calibrate 50kg/RW        1,000 Converted TO_DATE/TO_NUMBER; flagged 89 transit shortages & repaired 67 low                                          
+     F                                                         -price (<80) anomalies.                                                                                              
+                                                                                                                                                                                    
+   5 Remove Exact Duplicate Transactions                     0 1000 unique rows retained out of 1000 raw rows.                                                                      
+
+====================================================================
+Phase IV - Task 9: Loading Normalized Target Tables (Parents First)
+====================================================================
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+10 rows created.
+
+
+4 rows created.
+
+
+1000 rows created.
+
+
+1000 rows created.
+
+
+1000 rows created.
+
+
+100 rows created.
+
+
+89 rows created.
+
+
+67 rows created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+PL/SQL procedure successfully completed.
+
+====================================================================
+Target Table Row Counts After Phase IV Data Load:
+====================================================================
+
+Table Name                ROW_COUNT                                                                                                                                                 
+------------------------ ----------                                                                                                                                                 
+DEALER                           10                                                                                                                                                 
+CEMENT_PRODUCTS                   4                                                                                                                                                 
+DISPATCH_ORDERS                1000                                                                                                                                                 
+STOCK_RECEIPTS                 1000                                                                                                                                                 
+DAILY_SALES                    1000                                                                                                                                                 
+MONTHLY_RECONCILIATION          100                                                                                                                                                 
+AUDIT_LOG                       157                                                                                                                                                 
+
+7 rows selected.
+
+====================================================================
+Phase IV - Task 3.3: Constraint Violation Proof Tests
+====================================================================
+[PASS - PK]     Rejected duplicate DEALER PK: ORA-00001: unique constraint (EMMANUEL_ADMIN.PK_DEALER) violated on table EMMANUEL_ADMIN.DEALER columns (DEALER_ID)
+ORA-03301:        
+(ORA-00001 details) row with column values (DEALER_ID:'DLR-001') already exists                                                                                                     
+[PASS - UNIQUE] Rejected duplicate dispatch_code: ORA-00001: unique constraint (EMMANUEL_ADMIN.UQ_DISPATCH_ORDERS_CODE) violated on table EMMANUEL_ADMIN.DISPATCH_ORDERS columns    
+(DISPATCH_CODE)
+ORA-03301: (ORA-00001 details) row with column values (DISPATCH_CODE:'DSP-2024-0001') already exists                                                                
+[PASS - FK]     Rejected orphan DAILY_SALES dealer_id: ORA-02291: integrity constraint (EMMANUEL_ADMIN.FK_SALES_DEALER) violated - parent key not found                             
+[PASS - NN]     Rejected NULL driver_id: ORA-01400: cannot insert NULL into ("EMMANUEL_ADMIN"."DISPATCH_ORDERS"."DRIVER_ID")                                                        
+[PASS - CHECK1] Rejected bags_sold <= 0: ORA-02290: check constraint (EMMANUEL_ADMIN.CK_SALES_BAGS_SOLD) violated                                                                   
+[PASS - CHECK2] Rejected invalid theft_flag 'X': ORA-02290: check constraint (EMMANUEL_ADMIN.CK_RECEIPTS_THEFT_FLAG) violated                                                       
+[PASS - CHECK3] Rejected invalid dealer status: ORA-02290: check constraint (EMMANUEL_ADMIN.CK_DEALER_STATUS) violated                                                              
+[PASS - VW RO]  Rejected DML on WITH READ ONLY view: ORA-42399: cannot perform a DML operation on a read-only view                                                                  
+[PASS - VW CHK] Rejected non-ACTIVE insert on WITH CHECK OPTION view: ORA-01402: view WITH CHECK OPTION where-clause violation                                                      
+
+PL/SQL procedure successfully completed.
+
+====================================================================
+Confirming All Constraints Are ENABLED and VALIDATED:
+====================================================================
+
+Status     Validated    CONSTRAINT_COUNT                                                                                                                                            
+---------- ------------ ----------------                                                                                                                                            
+ENABLED    VALIDATED                  91                                                                                                                                            
+
+====================================================================
+Phase IV - Task 4: Demonstrating Delete Rules (CASCADE, SET NULL, NO ACTION)
+====================================================================
+
+Savepoint created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+--- Before Parent Delete ---                                                                                                                                                        
+STOCK_RECEIPTS rows for dispatch_id=9999 : 1                                                                                                                                        
+[PASS - NO ACTION] Parent DEALER delete rejected: ORA-02292: integrity constraint (EMMANUEL_ADMIN.FK_RECON_DEALER) violated - child record found                                    
+--- After Deleting Parent DISPATCH_ORDERS (dispatch_id=9999) ---                                                                                                                    
+[PASS - ON DELETE CASCADE]  STOCK_RECEIPTS remaining for id=9999 : 0                                                                                                                
+[PASS - ON DELETE SET NULL] AUDIT_LOG row count kept for id=9999  : 1 (dispatch_id is now NULL)                                                                                     
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+Commit complete.
+
+====================================================================
+Cascade test mutations rolled back; production data untouched.
+====================================================================
+====================================================================
+Phase IV - Task 10.1: PDB Verification
+====================================================================
+
+SESSION_USER                                                                                                                                                                        
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PDB_NAME                                                                                                                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EMMANUEL_ADMIN                                                                                                                                                                      
+MON_20251SEN201_EMMANUEL_CD_DB                                                                                                                                                      
+                                                                                                                                                                                    
+
+====================================================================
+Phase IV - Task 10.2: Staging vs Target Table Row Count Comparison
+====================================================================
+
+Stage / Target Table           Row Count Count Reconciliation Explanation                                                                                                           
+------------------------------ --------- ------------------------------------------------------------------------                                                                   
+STG_CEMENT_RAW                     1,000 100% of raw Kaggle CSV rows loaded as text (0 rejected)                                                                                    
+STG_CEMENT_CLEAN                   1,000 1,000 unique rows retained after trim/type-cast/dedup                                                                                      
+DEALER                                10 10 distinct Rwandan district dealerships extracted from Location                                                                           
+CEMENT_PRODUCTS                        4 4 distinct standardized cement grades extracted from Type of Cements                                                                       
+DISPATCH_ORDERS                    1,000 1:1 with 1,000 cleaned logistics records                                                                                                   
+STOCK_RECEIPTS                     1,000 1:1 arrival receipts for 1,000 dispatches (89 theft_flag = Y)                                                                              
+DAILY_SALES                        1,000 1:1 with 1,000 cleaned retail sales rows (67 low-price anomalies repaire                                                                   
+                                         d)                                                                                                                                         
+                                                                                                                                                                                    
+MONTHLY_RECONCILIATION               100 100 dealer-month audit closures (10 dealers x 10 months 2024-01..2024-10                                                                   
+                                         )                                                                                                                                          
+                                                                                                                                                                                    
+AUDIT_LOG                            157 157 logs: 89 theft alerts + 67 price-correction alerts + 1 ETL batch log                                                                   
+
+9 rows selected.
+
+====================================================================
+Phase IV - Task 10.3: Orphan Child Row Check Across All 7 FKs (Expect 0)
+====================================================================
+
+Foreign Key Relationship                   Orphan Rows                                                                                                                              
+------------------------------------------ -----------                                                                                                                              
+fk_dispatch_dealer (DISPATCH -> DEALER)              0                                                                                                                              
+fk_dispatch_product (DISPATCH -> PRODUCT)            0                                                                                                                              
+fk_receipt_dispatch (RECEIPT -> DISPATCH)            0                                                                                                                              
+fk_sales_dealer (SALES -> DEALER)                    0                                                                                                                              
+fk_sales_product (SALES -> PRODUCT)                  0                                                                                                                              
+fk_recon_dealer (RECON -> DEALER)                    0                                                                                                                              
+fk_audit_dispatch (AUDIT -> DISPATCH)                0                                                                                                                              
+
+7 rows selected.
+
+====================================================================
+Phase IV - Task 10.4: Constraint Status Summary (All ENABLED & VALIDATED)
+====================================================================
+
+Type   Status     Validated    TOTAL_CONSTRAINTS                                                                                                                                    
+------ ---------- ------------ -----------------                                                                                                                                    
+C      ENABLED    VALIDATED                   72                                                                                                                                    
+P      ENABLED    VALIDATED                    7                                                                                                                                    
+R      ENABLED    VALIDATED                    7                                                                                                                                    
+U      ENABLED    VALIDATED                    5                                                                                                                                    
+
+====================================================================
+Query 1 (Multi-Table JOIN): Top 10 Transit Shortage Incidents
+====================================================================
+
+Waybill Code     Dealership                     Grade    Driver   DISPATCH_QTY RECEIVED_QTY SHORTAGE_BAGS T                                                                         
+---------------- ------------------------------ -------- -------- ------------ ------------ ------------- -                                                                         
+DSP-2024-0121    Rwamagana Highway Cement       CEM II   DRV-001           500          440            60 Y                                                                         
+DSP-2024-0267    Nyagatare Eastern Builders     CEM I    DRV-007           500          440            60 Y                                                                         
+DSP-2024-0623    Kayonza Agro-Build Depot       CEM I    DRV-003           489          430            59 Y                                                                         
+DSP-2024-0803    Rusizi Bugarama Prime Depot    CEM II   DRV-003           493          434            59 Y                                                                         
+DSP-2024-0859    Rusizi Bugarama Prime Depot    CEM III  DRV-019           495          436            59 Y                                                                         
+DSP-2024-0870    Kayonza Agro-Build Depot       CEM V    DRV-010           494          435            59 Y                                                                         
+DSP-2024-0484    Muhanga Central Supply Co      CEM II   DRV-004           484          426            58 Y                                                                         
+DSP-2024-0518    Karongi Western Hardware       CEM II   DRV-018           484          426            58 Y                                                                         
+DSP-2024-0042    Rusizi Bugarama Prime Depot    CEM III  DRV-002           479          422            57 Y                                                                         
+DSP-2024-0642    Karongi Western Hardware       CEM V    DRV-002           453          399            54 Y                                                                         
+
+10 rows selected.
+
+====================================================================
+Query 2 (GROUP BY): Dealership Revenue & Stock Custody Summary
+====================================================================
+
+DEALER_ID       Dealership                     District               SALE_TX_COUNT TOTAL_BAGS_SOLD TOTAL_CASH_RWF TOTAL_PROMO_RWF                                                  
+--------------- ------------------------------ ---------------------- ------------- --------------- -------------- ---------------                                                  
+DLR-003         Rubavu Lake Kivu Traders       Rubavu                           128            5359       45551500        14425802                                                  
+DLR-002         Musanze Northern Distributors  Musanze                          105            4833       41080500        12173166                                                  
+DLR-010         Kayonza Agro-Build Depot       Kayonza                          106            4605       39142500        14415308                                                  
+DLR-001         Kigali Central Cement Depot    Kigali (Nyarugenge)              104            4603       39125500        14277045                                                  
+DLR-006         Muhanga Central Supply Co      Muhanga                           99            4094       34799000        12862790                                                  
+DLR-007         Nyagatare Eastern Builders     Nyagatare                         93            3888       33048000        12150208                                                  
+DLR-009         Karongi Western Hardware       Karongi                           93            3870       32895000        12785928                                                  
+DLR-005         Rusizi Bugarama Prime Depot    Rusizi                            99            3834       32589000        11620912                                                  
+DLR-008         Rwamagana Highway Cement       Rwamagana                         86            3577       30404500         9157309                                                  
+DLR-004         Huye Southern Hardware Ltd     Huye                              87            3254       27659000        11614135                                                  
+
+10 rows selected.
+
+====================================================================
+Query 3 (Subquery): Dealers With Above-Average Transit Bag Shortages
+====================================================================
+
+DEALER_ID       Dealership                     DEALER_SHORTAGE_BAGS THEFT_INCIDENTS                                                                                                 
+--------------- ------------------------------ -------------------- ---------------                                                                                                 
+DLR-005         Rusizi Bugarama Prime Depot                     477              13                                                                                                 
+DLR-010         Kayonza Agro-Build Depot                        434              11                                                                                                 
+DLR-009         Karongi Western Hardware                        406              10                                                                                                 
+DLR-006         Muhanga Central Supply Co                       314               9                                                                                                 
+
+====================================================================
+Query 4 (Views): Testing All Four Phase IV Views
+====================================================================
+=== 4a. Reporting View (vw_dispatch_custody_report - first 5 rows) ===
+
+Waybill Code     Dealership                     Grade    DISPATCH_QTY RECEIVED_QTY TRANSIT_SHORTAGE_BAGS T                                                                          
+---------------- ------------------------------ -------- ------------ ------------ --------------------- -                                                                          
+DSP-2024-0001    Rusizi Bugarama Prime Depot    CEM V             347          347                     0 N                                                                          
+DSP-2024-0002    Muhanga Central Supply Co      CEM II            413          413                     0 N                                                                          
+DSP-2024-0003    Kigali Central Cement Depot    CEM III           183          183                     0 N                                                                          
+DSP-2024-0004    Musanze Northern Distributors  CEM I             406          406                     0 N                                                                          
+DSP-2024-0005    Musanze Northern Distributors  CEM V             418          418                     0 N                                                                          
+
+=== 4b. Summary View (vw_dealer_monthly_sales_summary - top 8 rows) ===
+
+Dealership                     SALE_MO Grade    NUM_TRANSACTIONS TOTAL_BAGS_SOLD TOTAL_CASH_RWF                                                                                     
+------------------------------ ------- -------- ---------------- --------------- --------------                                                                                     
+Huye Southern Hardware Ltd     2024-01 CEM I                   3              92         782000                                                                                     
+Huye Southern Hardware Ltd     2024-01 CEM II                  5             153        1300500                                                                                     
+Huye Southern Hardware Ltd     2024-01 CEM III                 4             265        2252500                                                                                     
+Huye Southern Hardware Ltd     2024-01 CEM V                   7             185        1572500                                                                                     
+Karongi Western Hardware       2024-01 CEM I                   1              68         578000                                                                                     
+Karongi Western Hardware       2024-01 CEM II                  3             102         867000                                                                                     
+Karongi Western Hardware       2024-01 CEM III                 1              67         569500                                                                                     
+Karongi Western Hardware       2024-01 CEM V                   5             251        2133500                                                                                     
+
+8 rows selected.
+
+=== 4c. Read-Only Audit View (vw_audit_security_readonly - by action_type) ===
+
+ACTION_TYPE                    OPERATION        LOG_COUNT                                                                                                                           
+------------------------------ --------------- ----------                                                                                                                           
+THEFT_ALERT                    INSERT                  89                                                                                                                           
+PRICE_CORRECT                  UPDATE                  67                                                                                                                           
+SYSTEM_CLEAN                   SYSTEM                   1                                                                                                                           
+
+=== 4d. Check-Option View (vw_active_dealers_entry - active dealers) ===
+
+DEALER_ID       Dealership                     District               OFFICIAL_BAG_PRICE_RWF Status                                                                                 
+--------------- ------------------------------ ---------------------- ---------------------- ----------                                                                             
+DLR-001         Kigali Central Cement Depot    Kigali (Nyarugenge)                      8500 ACTIVE                                                                                 
+DLR-002         Musanze Northern Distributors  Musanze                                  8500 ACTIVE                                                                                 
+DLR-003         Rubavu Lake Kivu Traders       Rubavu                                   8500 ACTIVE                                                                                 
+DLR-004         Huye Southern Hardware Ltd     Huye                                     8500 ACTIVE                                                                                 
+DLR-005         Rusizi Bugarama Prime Depot    Rusizi                                   8500 ACTIVE                                                                                 
+DLR-006         Muhanga Central Supply Co      Muhanga                                  8500 ACTIVE                                                                                 
+DLR-007         Nyagatare Eastern Builders     Nyagatare                                8500 ACTIVE                                                                                 
+DLR-008         Rwamagana Highway Cement       Rwamagana                                8500 ACTIVE                                                                                 
+DLR-009         Karongi Western Hardware       Karongi                                  8500 ACTIVE                                                                                 
+DLR-010         Kayonza Agro-Build Depot       Kayonza                                  8500 ACTIVE                                                                                 
+
+10 rows selected.
+
+====================================================================
+Query 5: Post-Load Optimizer Execution Plan on DAILY_SALES Index
+====================================================================
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 858193045                                                                                                                                                          
+                                                                                                                                                                                    
+-------------------------------------------------------                                                                                                                             
+| Id  | Operation          | Name        | Cost (%CPU)|                                                                                                                             
+-------------------------------------------------------                                                                                                                             
+|   0 | SELECT STATEMENT   |             |     6  (17)|                                                                                                                             
+|   1 |  SORT ORDER BY     |             |     6  (17)|                                                                                                                             
+|   2 |   TABLE ACCESS FULL| DAILY_SALES |     5   (0)|                                                                                                                             
+-------------------------------------------------------                                                                                                                             
+
+9 rows selected.
+
+============================================================================
+PHASE IV MASTER EXECUTION COMPLETE
+============================================================================
