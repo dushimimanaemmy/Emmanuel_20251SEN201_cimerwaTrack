@@ -143,21 +143,7 @@ https://viewer.diagrams.net/?tags=%7B%7D\&lightbox=1\&viewer-ui=classic\&highlig
 * \[ERD:](docs/design/ERD.PNG)
 \---
 
-## 10\. Phase III — Database (PDB) Creation
 
-* \[SQL Scripts:](docs/database/setup/) 
-
-* \[Screenshots:](screenshots/)
-\---
-
-## 11\.Phase IV - Tables, Data Loading, and Validation
-* \[DDL Scripts:]() 
-* \[DML Scripts:]()
-* \[Test Scripts:]() 
-* \[Updated ERD:]()
-* \[Data Dictionary:]() 
-* \[Screenshots:](screenshots/)
-  
 
 ## 11. Phase IV — Tables, Data Loading and Validation
 - **Target PDB & Schema:** `MON_20251SEN201_EMMANUEL_CD_DB` / `EMMANUEL_ADMIN`
