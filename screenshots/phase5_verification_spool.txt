@@ -1,0 +1,342 @@
+============================================================================
+PHASE V MASTER EXECUTION STARTED (PDB: MON_20251SEN201_EMMANUEL_CD_DB)
+============================================================================
+
+Function created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+Procedure created.
+
+No errors.
+
+Procedure created.
+
+No errors.
+
+Procedure created.
+
+No errors.
+
+Procedure created.
+
+No errors.
+
+Package created.
+
+
+Package body created.
+
+No errors.
+No errors.
+====================================================================
+Phase V - PDB & Session Verification
+====================================================================
+
+DB_USER                                                                                                                                                                             
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PDB_NAME                                                                                                                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EMMANUEL_ADMIN                                                                                                                                                                      
+MON_20251SEN201_EMMANUEL_CD_DB                                                                                                                                                      
+                                                                                                                                                                                    
+
+====================================================================
+Compilation Status of All Phase V PL/SQL Objects (Expect all VALID):
+====================================================================
+
+PL/SQL Object Name                 Object Type      Status                                                                                                                          
+---------------------------------- ---------------- ----------                                                                                                                      
+FN_CALCULATE_REVENUE_GAP           FUNCTION         VALID                                                                                                                           
+FN_CALCULATE_STOCK_GAP             FUNCTION         VALID                                                                                                                           
+FN_GET_OFFICIAL_BAG_PRICE          FUNCTION         VALID                                                                                                                           
+FN_VALIDATE_SALE_PRICE             FUNCTION         VALID                                                                                                                           
+PKG_CIMERWA_RECONCILIATION         PACKAGE          VALID                                                                                                                           
+PKG_CIMERWA_RECONCILIATION         PACKAGE BODY     VALID                                                                                                                           
+SP_RECONCILE_DEALER_MONTH          PROCEDURE        VALID                                                                                                                           
+SP_RECORD_DAILY_SALE               PROCEDURE        VALID                                                                                                                           
+SP_RECORD_DISPATCH_ORDER           PROCEDURE        VALID                                                                                                                           
+SP_RECORD_STOCK_RECEIPT            PROCEDURE        VALID                                                                                                                           
+
+10 rows selected.
+
+====================================================================
+Compilation Errors Check in USER_ERRORS (Expect 0 rows):
+====================================================================
+
+no rows selected
+
+====================================================================
+Phase V - Unit Test Suite (Normal, Edge, and Invalid Input Cases)
+====================================================================
+
+PDB_NAME                                                                                                                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+MON_20251SEN201_EMMANUEL_CD_DB                                                                                                                                                      
+
+
+Savepoint created.
+
+[PASS] Normal Lookup fn_get_official_bag_price(DLR-001) | Expected=8500 | Actual=8500                                                                                               
+[PASS] Normal Validation fn_validate_sale_price(8500)  | Expected=VALID | Actual=VALID                                                                                              
+[PASS] Normal Calc fn_calculate_stock_gap              | Expected=5     | Actual=5                                                                                                  
+[PASS] Normal Calc fn_calculate_revenue_gap            | Expected=5000  | Actual=5000                                                                                               
+[PASS] Normal Proc sp_record_dispatch_order            | Actual=Dispatch DSP-2024-1001 recorded (100 bags).                                                                         
+[PASS] Normal Proc sp_record_stock_receipt (shortage)  | Expected=8,Y | Actual=8,Y                                                                                                  
+[PASS] Normal Proc sp_record_daily_sale (IN OUT)       | Expected=85000 | Actual=85000, shift=85000                                                                                 
+[PASS] Normal Proc sp_reconcile_dealer_month (Bulk)    | Expected=10 rows | Actual=10, discrepancies=8                                                                              
+[PASS] Normal Pkg  sp_run_monthly_recon_bulk           | Expected=10 rows | Actual=10, discrepancies=8                                                                              
+[PASS] Normal Pkg  fn_get_dealer_transit_loss          | Actual=25 bags                                                                                                             
+[PASS] Normal Pkg  sp_mark_recon_audited               | Actual=Reconciliation #1 signed off as AUDITED.                                                                            
+[PASS] Edge Exact Match Receipt (50=50, 0 days)        | Expected=0,N | Actual=0,N                                                                                                  
+[PASS] Edge Total Truck Loss (received=0)              | Expected=40,Y | Actual=40,Y                                                                                                
+[PASS] Edge Zero Promo + IN OUT Shift Cash             | Expected=102000 | Actual=102000                                                                                            
+[PASS] Invalid Dealer Rejected | Expected=-20001 | Actual=ORA-20001: Dealership ID "DLR-999" not found in master register.                                                          
+[PASS] Invalid Over-Receipt Rejected | Expected=-20002 | Actual=ORA-20002: Received quantity (999) exceeds dispatched quantity (40).                                                
+[PASS] Invalid Tampered Price Rejected | Expected=-20003 | Actual=ORA-20003: Price integrity violation (PRICE_TOO_LOW): counter price 7000 RWF does not match official CIMERWA      
+price.                                                                                                                                                                              
+[PASS] Invalid Month Rejected | Expected=-20004 | Actual=ORA-20004: Reconciliation month must be in YYYY-MM format (e.g., 2024-06).                                                 
+[PASS] Invalid Negative Stock Rejected | Expected=-20002 | Actual=ORA-20002: Stock quantities cannot be negative.                                                                   
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+0 rows deleted.
+
+
+Commit complete.
+
+====================================================================
+Phase V - Transaction Atomicity & Partial-Failure Rollback Proof
+====================================================================
+
+PDB_NAME                                                                                                                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+MON_20251SEN201_EMMANUEL_CD_DB                                                                                                                                                      
+
+Initial counts -> DISPATCH_ORDERS=1000, STOCK_RECEIPTS=1000, AUDIT_LOG=157                                                                                                          
+After Step 1 (before failure) -> DISPATCH_ORDERS=1001                                                                                                                               
+Step 2 failed as expected: ORA-20002: Received quantity (500) exceeds dispatched quantity (120).                                                                                    
+After ROLLBACK TO sp_atomic_workflow -> DISPATCH_ORDERS=1000, STOCK_RECEIPTS=1000, AUDIT_LOG=157                                                                                    
+[PASS] Atomic rollback verified: zero partial data remained.                                                                                                                        
+
+PL/SQL procedure successfully completed.
+
+====================================================================
+Analysis 1 (RANK / DENSE_RANK): High-Risk Dealership Transit Theft Ranking
+Business Question: Which dealers lose the most cement bags in transit,
+and where should management deploy field auditors first?
+====================================================================
+
+DEALER_ID       DEALER_NAME                                                                                          DISTRICT_LOCATION                                              
+--------------- ---------------------------------------------------------------------------------------------------- ------------------------------------------------------------   
+THEFT_INCIDENTS TOTAL_SHORTAGE_BAGS SHORTAGE_RANK DENSE_RISK_TIER                                                                                                                   
+--------------- ------------------- ------------- ---------------                                                                                                                   
+DLR-005         Rusizi Bugarama Prime Depot                                                                          Rusizi                                                         
+             13                 477             1               1                                                                                                                   
+                                                                                                                                                                                    
+DLR-010         Kayonza Agro-Build Depot                                                                             Kayonza                                                        
+             11                 434             2               2                                                                                                                   
+                                                                                                                                                                                    
+DLR-009         Karongi Western Hardware                                                                             Karongi                                                        
+             10                 406             3               3                                                                                                                   
+                                                                                                                                                                                    
+DLR-006         Muhanga Central Supply Co                                                                            Muhanga                                                        
+              9                 314             4               4                                                                                                                   
+                                                                                                                                                                                    
+DLR-003         Rubavu Lake Kivu Traders                                                                             Rubavu                                                         
+              9                 280             5               5                                                                                                                   
+                                                                                                                                                                                    
+DLR-007         Nyagatare Eastern Builders                                                                           Nyagatare                                                      
+              9                 272             6               6                                                                                                                   
+                                                                                                                                                                                    
+DLR-008         Rwamagana Highway Cement                                                                             Rwamagana                                                      
+              9                 222             7               7                                                                                                                   
+                                                                                                                                                                                    
+DLR-004         Huye Southern Hardware Ltd                                                                           Huye                                                           
+              6                 204             8               8                                                                                                                   
+                                                                                                                                                                                    
+DLR-002         Musanze Northern Distributors                                                                        Musanze                                                        
+              6                 195             9               9                                                                                                                   
+                                                                                                                                                                                    
+DLR-001         Kigali Central Cement Depot                                                                          Kigali (Nyarugenge)                                            
+              7                 180            10              10                                                                                                                   
+                                                                                                                                                                                    
+
+10 rows selected.
+
+====================================================================
+Analysis 2 (SUM OVER): Cumulative Running Revenue & Bags Per Dealer
+Business Question: How does each dealership's cumulative RWF cash
+revenue grow month-by-month across 2024?
+====================================================================
+
+DEALER_ID       DEALER_NAME                                                                                          RECON_M TOTAL_SOLD BANK_DEPOSIT_AMOUNT RUNNING_BAGS_SOLD       
+--------------- ---------------------------------------------------------------------------------------------------- ------- ---------- ------------------- -----------------       
+RUNNING_BANKED_RWF                                                                                                                                                                  
+------------------                                                                                                                                                                  
+DLR-001         Kigali Central Cement Depot                                                                          2024-01        279             2363000               279       
+           2363000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-001         Kigali Central Cement Depot                                                                          2024-02        723             6128500              1002       
+           8491500                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-001         Kigali Central Cement Depot                                                                          2024-03        896             7616000              1898       
+          16107500                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-001         Kigali Central Cement Depot                                                                          2024-04        335             2847500              2233       
+          18955000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-001         Kigali Central Cement Depot                                                                          2024-05        299             2541500              2532       
+          21496500                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-001         Kigali Central Cement Depot                                                                          2024-06        482             4088500              3014       
+          25585000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-001         Kigali Central Cement Depot                                                                          2024-07        579             4921500              3593       
+          30506500                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-001         Kigali Central Cement Depot                                                                          2024-08        490             4156500              4083       
+          34663000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-001         Kigali Central Cement Depot                                                                          2024-09        179             1521500              4262       
+          36184500                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-001         Kigali Central Cement Depot                                                                          2024-10        341             2898500              4603       
+          39083000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-003         Rubavu Lake Kivu Traders                                                                             2024-01        729             6196500               729       
+           6196500                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-003         Rubavu Lake Kivu Traders                                                                             2024-02        823             6961500              1552       
+          13158000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-003         Rubavu Lake Kivu Traders                                                                             2024-03        396             3357500              1948       
+          16515500                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-003         Rubavu Lake Kivu Traders                                                                             2024-04        461             3918500              2409       
+          20434000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-003         Rubavu Lake Kivu Traders                                                                             2024-05        450             3825000              2859       
+          24259000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-003         Rubavu Lake Kivu Traders                                                                             2024-06        764             6485500              3623       
+          30744500                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-003         Rubavu Lake Kivu Traders                                                                             2024-07        491             4165000              4114       
+          34909500                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-003         Rubavu Lake Kivu Traders                                                                             2024-08        403             3425500              4517       
+          38335000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-003         Rubavu Lake Kivu Traders                                                                             2024-09        418             3553000              4935       
+          41888000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-003         Rubavu Lake Kivu Traders                                                                             2024-10        424             3604000              5359       
+          45492000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-005         Rusizi Bugarama Prime Depot                                                                          2024-01        718             6094500               718       
+           6094500                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-005         Rusizi Bugarama Prime Depot                                                                          2024-02        388             3298000              1106       
+           9392500                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-005         Rusizi Bugarama Prime Depot                                                                          2024-03        536             4556000              1642       
+          13948500                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-005         Rusizi Bugarama Prime Depot                                                                          2024-04        410             3476500              2052       
+          17425000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-005         Rusizi Bugarama Prime Depot                                                                          2024-05        274             2329000              2326       
+          19754000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-005         Rusizi Bugarama Prime Depot                                                                          2024-06        250             2116500              2576       
+          21870500                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-005         Rusizi Bugarama Prime Depot                                                                          2024-07        369             3128000              2945       
+          24998500                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-005         Rusizi Bugarama Prime Depot                                                                          2024-08        139             1181500              3084       
+          26180000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-005         Rusizi Bugarama Prime Depot                                                                          2024-09        530             4505000              3614       
+          30685000                                                                                                                                                                  
+                                                                                                                                                                                    
+DLR-005         Rusizi Bugarama Prime Depot                                                                          2024-10        220             1870000              3834       
+          32555000                                                                                                                                                                  
+                                                                                                                                                                                    
+
+30 rows selected.
+
+====================================================================
+Analysis 3 (LAG): Month-over-Month Sales & Revenue Gap Variance
+Business Question: Which dealers experienced sudden drops in banked
+sales or spikes in revenue_gap compared to the previous month?
+====================================================================
+
+DEALER_ID       RECON_M TOTAL_SOLD PREV_MONTH_SOLD MOM_BAG_CHANGE REVENUE_GAP PREV_REV_GAP                                                                                          
+--------------- ------- ---------- --------------- -------------- ----------- ------------                                                                                          
+DLR-001         2024-01        279               0            279        8500            0                                                                                          
+DLR-001         2024-02        723             279            444       17000         8500                                                                                          
+DLR-001         2024-03        896             723            173           0        17000                                                                                          
+DLR-001         2024-04        335             896           -561           0            0                                                                                          
+DLR-001         2024-05        299             335            -36           0            0                                                                                          
+DLR-001         2024-06        482             299            183        8500            0                                                                                          
+DLR-001         2024-07        579             482             97           0         8500                                                                                          
+DLR-001         2024-08        490             579            -89        8500            0                                                                                          
+DLR-001         2024-09        179             490           -311           0         8500                                                                                          
+DLR-001         2024-10        341             179            162           0            0                                                                                          
+DLR-002         2024-01        385               0            385           0            0                                                                                          
+DLR-002         2024-02        529             385            144           0            0                                                                                          
+DLR-002         2024-03        441             529            -88        8500            0                                                                                          
+DLR-002         2024-04        553             441            112           0         8500                                                                                          
+DLR-002         2024-05        680             553            127        8500            0                                                                                          
+DLR-002         2024-06        467             680           -213           0         8500                                                                                          
+DLR-002         2024-07        340             467           -127       17000            0                                                                                          
+DLR-002         2024-08        401             340             61           0        17000                                                                                          
+DLR-002         2024-09        514             401            113           0            0                                                                                          
+DLR-002         2024-10        523             514              9           0            0                                                                                          
+
+20 rows selected.
+
+====================================================================
+Analysis 4 (AVG OVER & PERCENT_RANK): Delivery Delay & Freight Outliers
+Business Question: Which flagged theft shipments took longer than
+their district average delivery time (possible road diversion)?
+====================================================================
+
+DISPATCH_CODE                  DISTRICT_LOCATION                                            DRIVER_ID            DELIVERY_DAYS AVG_DISTRICT_DAYS TRANSPORT_COST COST_PCT_RANK T     
+------------------------------ ------------------------------------------------------------ -------------------- ------------- ----------------- -------------- ------------- -     
+DSP-2024-0382                  Kigali (Nyarugenge)                                          DRV-002                         10              5.68          79537           .74 Y     
+DSP-2024-0992                  Rubavu                                                       DRV-012                         10              5.62          63563           .74 Y     
+DSP-2024-0696                  Rwamagana                                                    DRV-016                         10              6.07          62061           .71 Y     
+DSP-2024-0763                  Rubavu                                                       DRV-003                         10              5.62          26401           .32 Y     
+DSP-2024-0127                  Rwamagana                                                    DRV-007                         10              6.07          26357           .32 Y     
+DSP-2024-0719                  Nyagatare                                                    DRV-019                         10              5.68          29174           .27 Y     
+DSP-2024-0642                  Karongi                                                      DRV-002                         10              5.35          34161           .21 Y     
+DSP-2024-0724                  Rubavu                                                       DRV-004                         10              5.62          12619           .16 Y     
+DSP-2024-0361                  Nyagatare                                                    DRV-001                         10              5.68           8259           .09 Y     
+DSP-2024-0920                  Karongi                                                      DRV-020                         10              5.35           1653           .01 Y     
+DSP-2024-0870                  Kayonza                                                      DRV-010                          9              5.67          72729           .67 Y     
+DSP-2024-0372                  Kayonza                                                      DRV-012                          9              5.67          63329           .62 Y     
+
+12 rows selected.
+
+============================================================================
+PHASE V MASTER EXECUTION COMPLETE
+============================================================================

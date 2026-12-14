@@ -6,7 +6,7 @@
 **Course Code & Name:** INSY 8311 & Database Development with PL/SQL  
 **Instructor:** Eric Maniraguha (AUCA)  
 **Academic Year:** 2026–2027 (Semester I)  
-**Group:** Monday Grp I (No. 6)   
+**Group:** Monday Grp I (No. 6) — **Status:** APPROVED ✅  
 **Repository:** [https://github.com/dushimimanaemmy/Emmanuel_20251SEN201_cimerwaTrack](https://github.com/dushimimanaemmy/Emmanuel_20251SEN201_cimerwaTrack)  
 
 ---
@@ -126,7 +126,6 @@ This system provides an Oracle PL/SQL database solution that enforces an unbroke
 - **Phase IV Verification Evidence (`screenshots/`):**
   - Full Execution Spool: [screenshots/phase4_verification_spool.txt](screenshots/phase4_verification_spool.txt)
 
-
 | Screenshot File | Evidence Verified |
 |---|---|
 | [screenshots/07_constraints_created.png](screenshots/07_constraints_created.png) | 7 tables in `CIMERWA_DATA`, 91 named constraints `ENABLED` & `VALIDATED`, `0` `SYS_C%` names |
@@ -139,3 +138,115 @@ This system provides an Oracle PL/SQL database solution that enforces an unbroke
 | [screenshots/14_cascade_test1.png](screenshots/14_cascade_test1.png) | `NO ACTION` proof rejecting parent `DEALER` delete (`ORA-02292`) |
 | [screenshots/14_cascade_test2.png](screenshots/14_cascade_test2.png) | `ON DELETE CASCADE` (`STOCK_RECEIPTS` deleted) & `ON DELETE SET NULL` (`AUDIT_LOG.dispatch_id` nulled) |
 | [screenshots/15_validation_1.png](screenshots/15_validation_1.png) | `0` orphan rows across all 7 FKs + `JOIN`, `GROUP BY`, and subquery results |
+
+---
+
+## 12. Phase V — PL/SQL Development
+- **Design & Testing Answers:** [plsql/README.md](plsql/README.md) (answers all 8 Design Questions and 5 Testing Questions for `cimerwaTrack`).
+- **Stored Functions (`plsql/functions/`):**
+  - [01_fn_get_official_bag_price.sql](plsql/functions/01_fn_get_official_bag_price.sql) — Lookup function (`%TYPE`) validating `ACTIVE` dealer status.
+  - [02_fn_validate_sale_price.sql](plsql/functions/02_fn_validate_sale_price.sql) — Validation function comparing counter price vs official bag price (`VALID` / `PRICE_TOO_LOW` / `PRICE_TOO_HIGH`).
+  - [03_fn_calculate_stock_gap.sql](plsql/functions/03_fn_calculate_stock_gap.sql) — Calculation function for monthly physical bag leakage.
+  - [04_fn_calculate_revenue_gap.sql](plsql/functions/04_fn_calculate_revenue_gap.sql) — Calculation function for monthly unbanked cash variance.
+- **Stored Procedures (`plsql/procedures/`):**
+  - [05_sp_record_dispatch_order.sql](plsql/procedures/05_sp_record_dispatch_order.sql) — Records factory shipment (`IN`/`OUT`) + custody audit log.
+  - [06_sp_record_stock_receipt.sql](plsql/procedures/06_sp_record_stock_receipt.sql) — Enforces `received_qty <= dispatch_qty`, auto-flags `theft_flag = 'Y'`, logs `THEFT_ALERT`.
+  - [07_sp_record_daily_sale.sql](plsql/procedures/07_sp_record_daily_sale.sql) — Validates counter price (`IN OUT` shift cash total) + autonomous `PRICE_REJECT` security logging.
+  - [08_sp_reconcile_dealer_month.sql](plsql/procedures/08_sp_reconcile_dealer_month.sql) — Explicit cursor + `BULK COLLECT LIMIT 100` + `FORALL` batch reconciliation.
+- **Package (`plsql/packages/`):**
+  - [09_pkg_cimerwa_reconciliation.sql](plsql/packages/09_pkg_cimerwa_reconciliation.sql) — Public constants & 4 cohesive subprograms + **2 private hidden helpers** (`fn_derive_recon_status`, `p_write_private_audit`).
+- **Window Function Analytics (`plsql/analytics/`):**
+  - [01_window_analytics.sql](plsql/analytics/01_window_analytics.sql) — `RANK()`/`DENSE_RANK()`, `SUM() OVER`, `LAG()`, and `AVG() OVER`/`PERCENT_RANK()` analyses.
+- **Tests & Runner (`tests/`, `plsql/`):**
+  - [tests/01_compile_check.sql](tests/01_compile_check.sql) — Confirms all objects `VALID` and `0` rows in `USER_ERRORS`.
+  - [tests/02_plsql_unit_tests.sql](tests/02_plsql_unit_tests.sql) — Normal, edge-case, and invalid input tests (`Expected` vs `Actual`) for every subprogram.
+  - [tests/03_transaction_rollback_test.sql](tests/03_transaction_rollback_test.sql) — Atomic `SAVEPOINT` + partial-failure `ROLLBACK` proof.
+  - [plsql/run_phase5_all.sql](plsql/run_phase5_all.sql) — Complete runner spooling to `screenshots/phase5_verification_spool.txt`.
+
+---
+
+## 13. Phase VI — Advanced Programming and Auditing
+- **Phase VI Report:** [docs/phase6_report.pdf](docs/phase6_report.pdf) ([Markdown source](docs/phase6_report.md)) — Answers all 8 Phase VI questions (Holidays & year/month-end rollover, Simple & Compound Triggers avoiding `ORA-04091`, Autonomous Auditing, TKPROF Performance Comparison, Least-Privilege Access Control, SQL Injection Prevention, Deterministic Date Testing, and Lessons Learned).
+- **Triggers, Auditing, Trace & Security (`plsql/triggers/`):**
+  - [01_holidays_and_audit_tables.sql](plsql/triggers/01_holidays_and_audit_tables.sql) — `HOLIDAYS` table (Rwanda public holidays including upcoming month), `SECURITY_AUDIT_LOG`, and `pkg_security_ctx` session test-date override.
+  - [02_fn_check_dml_restriction.sql](plsql/triggers/02_fn_check_dml_restriction.sql) — `sp_log_security_audit` (`PRAGMA AUTONOMOUS_TRANSACTION`) and `fn_check_dml_restriction` (`ADD_MONTHS`/`LAST_DAY` upcoming-month rollover + weekday `MON`–`FRI` rule).
+  - [03_simple_triggers.sql](plsql/triggers/03_simple_triggers.sql) — 3 simple statement triggers (`trg_restrict_dispatch_dml`, `trg_restrict_receipts_dml`, `trg_restrict_dealer_dml`) raising `ORA-20101`.
+  - [04_compound_trigger_sales.sql](plsql/triggers/04_compound_trigger_sales.sql) — `trg_compound_daily_sales_guard` on `DAILY_SALES` (`BEFORE STATEMENT`, `AFTER EACH ROW`, `AFTER STATEMENT`) preventing `ORA-04091` mutating-table errors.
+  - [05_trace_transactions.sql](plsql/triggers/05_trace_transactions.sql) — `SQL_TRACE` comparison (`CIMERWA_TX1_SINGLE` row-by-row vs `CIMERWA_TX2_BULK` indexed `BULK COLLECT` + `FORALL`).
+  - [06_security_and_sqli.sql](plsql/triggers/06_security_and_sqli.sql) — Least-privilege user `cimerwa_clerk` (`SELECT` only on `vw_dispatch_custody_report`) + vulnerable vs hardened bind-variable/`DBMS_ASSERT` SQLi procedures.
+- **Audit Queries, Trace & Tests (`queries/`, `trace/`, `tests/`):**
+  - [queries/02_audit_log_queries.sql](queries/02_audit_log_queries.sql) — `ALLOWED` vs `DENIED` summary, recent trail, and violations report.
+  - [trace/README.md](trace/README.md) — Exact `tkprof` commands for generating `trace/tkprof_tx1_single.txt` and `trace/tkprof_tx2_bulk.txt`.
+  - [tests/04_phase6_tests.sql](tests/04_phase6_tests.sql) & [tests/04b_privilege_block_test.sql](tests/04b_privilege_block_test.sql) — All 8 required verification tests.
+  - [plsql/run_phase6_all.sql](plsql/run_phase6_all.sql) — Complete Phase VI runner spooling to `screenshots/phase6_verification_spool.txt`.
+
+---
+
+## 14. Phase VII — Documentation, Innovation and Final Presentation
+- **Active Oracle PDB:** `MON_20251SEN201_EMMANUEL_CD_DB` (`EMMANUEL_ADMIN`)
+- **Project Registration Keywords:** `Cement distribution`, `Stock reconciliation`, `Revenue leakage detection`
+- **Dataset Licence & Size:** Kaggle *Cement Demand Forecasting Dataset* (Educational / Open Data, 1,000 raw rows, 14 columns; macro reference 156 rows) — see [data/dataset_card.md](data/dataset_card.md).
+
+### 14.1 Interactive Innovation (`innovation/` — PHP User Interface Track)
+- **Tool & Track (Matches Project Registration Choice):** Interactive **User Interface** built with **PHP 8** + **Oracle `OCI8`** (`oci_connect`, `oci_bind_by_name`), documented in [innovation/README.md](innovation/README.md).
+- **Source Code:** [innovation/index.php](innovation/index.php) | [innovation/db_config.php](innovation/db_config.php) | [innovation/.env.example](innovation/.env.example)
+- **Why PHP vs. Earlier Python Prototype Note:** During project registration (`User interface: APEX, Streamlit, Flask, Java, PHP, .NET`), **PHP** was chosen as the target web UI language; `innovation/index.php` implements the full portal natively in PHP connected to the live Oracle PDB.
+- **Security Guarantees:** Passwords are never committed (supplied via `CIMERWA_DB_PASSWORD=<your_password>` or runtime session login bar), all PL/SQL and SQL filters use Oracle bind variables (`oci_bind_by_name`), and Phase VI weekday/holiday triggers (`ORA-20101`) remain strictly enforced even from the PHP UI.
+
+### 14.2 End-to-End Execution Order (PDB Setup → Live PHP Innovation)
+Run all scripts from the repository root (`Emmanuel_20251SEN201_cimerwaTrack/`), replacing `<your_password>` with your Oracle password:
+```powershell
+# 1. Phase III — Create PDB, tablespaces & emmanuel_admin (run once as SYSDBA)
+sqlplus / as sysdba @database/setup/run_all_setup.sql
+
+# 2. Phase IV — Create tables, constraints, indexes, views, clean & load 3,271 rows, run tests
+sqlplus /nolog @database/run_phase4_all.sql
+
+# 3. Phase V — Compile functions, procedures, package, run unit & rollback tests + analytics
+sqlplus /nolog @plsql/run_phase5_all.sql
+
+# 4. Phase VI — Create HOLIDAYS, SECURITY_AUDIT_LOG, simple/compound triggers, trace, least-privilege & SQLi tests
+sqlplus /nolog @plsql/run_phase6_all.sql
+
+# 5. Phase VII — Launch Interactive PHP Innovation Portal connected live to PDB (requires PHP OCI8 enabled)
+$env:CIMERWA_DB_PASSWORD = "<your_password>"
+php -S localhost:8080 -t innovation
+```
+
+### 14.3 End-to-End Data Pipeline (`docs/pipeline/data_pipeline.png`)
+![cimerwaTrack 8-Stage Data & Security Pipeline](docs/pipeline/data_pipeline.png)
+
+1. **Stage 1 (Phases 0, II) — Data Source:** Raw Kaggle CSV (`1,000` rows, `14` columns) archived in `data/raw/` and documented in [data/dataset_card.md](data/dataset_card.md).
+2. **Stage 2 (Phase II) — Quality Check & Design:** Audited 13 quality issues; normalized UNF → 1NF → 2NF → 3NF into a 7-table ERD ([docs/design/erd.png](docs/design/erd.png)).
+3. **Stage 3 (Phase III) — Database Setup:** Provisioned Oracle PDB `MON_20251SEN201_EMMANUEL_CD_DB`, `EMMANUEL_ADMIN`, and `CIMERWA_DATA`/`CIMERWA_IDX`/`CIMERWA_TEMP`.
+4. **Stage 4 (Phase IV) — Cleaning & Loading:** Loaded raw text into `STG_CEMENT_RAW`, cleaned via `06_clean.sql`, and populated `3,271` 3NF rows with `0` orphans.
+5. **Stage 5 (Phase V) — Business Logic:** Implemented 4 functions, 4 procedures (`BULK COLLECT`/`FORALL`), `pkg_cimerwa_reconciliation`, and 4 window-function queries.
+6. **Stage 6 (Phase VI) — Rules, Security & Auditing:** Added `HOLIDAYS`, 3 simple + 1 compound trigger (preventing `ORA-04091`), autonomous `SECURITY_AUDIT_LOG`, `cimerwa_clerk`, bind-variable SQLi defense, and SQL Trace/TKPROF.
+7. **Stage 7 (Phase VII) — Innovation:** Connected PHP 8 (`innovation/index.php`) live to the PDB via Oracle `OCI8` (`oci_bind_by_name`).
+8. **Stage 8 (Phase VII) — Final Results:** Delivers real-time Cement distribution KPIs, 89 transit shortage alerts, 67 price-violation logs, Stock/Revenue Gaps, and non-repudiated audit logs.
+
+### 14.4 Challenges & Future Work
+- **Challenges & Resolutions:**
+  - *Non-OMF PDB datafile paths & SQL*Plus `&` prompts:* Queried `dba_data_files` dynamically for tablespace file paths and added `SET DEFINE OFF` across all scripts.
+  - *Mutating table error (`ORA-04091`) on `DAILY_SALES`:* Solved by upgrading the `DAILY_SALES` rule to a 3-section compound trigger (`trg_compound_daily_sales_guard`).
+  - *Testing weekday/holiday triggers on any calendar day:* Solved deterministically with `pkg_security_ctx.set_test_date`.
+  - *Index suppression in TKPROF:* TX1 (`TO_CHAR(sale_date, ...)`) forced a full table scan (`90` single updates, `0.58s` recursive elapsed); TX2 switched to `idx_daily_sales_dealer_date` + `BULK COLLECT`/`FORALL`.
+- **Future Work:**
+  - Direct integration with MTN MoMo / commercial bank deposit APIs for automated slip reconciliation.
+  - IoT weighbridge and barcode truck-seal sensors to log unloading weights automatically at dealer bays.
+
+### 14.5 Final Presentation
+- **Slide Deck (10 Slides):** [docs/presentation/mon_20251SEN201_Emmanuel_cimerwaTrack_presentation.pptx](docs/presentation/mon_20251SEN201_Emmanuel_cimerwaTrack_presentation.pptx)
+
+---
+
+## 15. References (APA Format)
+- Khengare, K. (2022). *Cement Sales & Demand Dataset (2010–2022)*. Kaggle. https://www.kaggle.com/datasets/kishorkhengare/cement-sales-demand
+- Nandal, S. (2023). *Cement Demand Forecasting Dataset*. Kaggle. https://www.kaggle.com/datasets/saritanandal/cement-demand-forecasting-dataset
+- National Institute of Statistics of Rwanda [NISR]. (2021). *Establishment Census 2020: Report on Wholesale, Retail Trade, and Distribution Enterprises*. https://www.statistics.gov.rw/publication/establishment-census-2020
+- Odoo Community Association. (2023). *Odoo Inventory and Point of Sale (POS) Architectural Documentation (Release 17)*. https://www.odoo.com/documentation/17.0/applications/inventory_and_mrp/inventory.html
+- Oracle Corporation. (2025). *Oracle Database PL/SQL Language Reference & Database Security Guide*. Oracle Help Center. https://docs.oracle.com/en/database/oracle/oracle-database/
+- Rekik, Y., Sahin, E., & Dallery, Y. (2009). Inventory inaccuracy in retail stores due to theft: An analysis of the benefits of RFID. *International Journal of Production Economics*, 118(1), 189–198. https://doi.org/10.1016/j.ijpe.2008.08.048
+- Soto-DelaVega, M., Vásquez, J., & Fuquene-Retamoso, C. E. (2024). Inventory Management System for the case study of a Cement Distributor. *Proceedings of the 22nd LACCEI International Multi-Conference*, Paper 1817, 1–10. https://doi.org/10.18687/LACCEI2024.1.1.1817
+
+

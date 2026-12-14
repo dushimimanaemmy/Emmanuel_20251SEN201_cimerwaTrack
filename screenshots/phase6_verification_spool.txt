@@ -1,0 +1,395 @@
+============================================================================
+PHASE VI MASTER EXECUTION STARTED (PDB: MON_20251SEN201_EMMANUEL_CD_DB)
+============================================================================
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+
+Table created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+Package created.
+
+
+Package body created.
+
+No errors.
+No errors.
+
+HOLIDAY_ID HOLIDAY_DT                                                           
+---------- -------------------------                                            
+HOLIDAY_NAME                                                                    
+--------------------------------------------------------------------------------
+         1 2026-12-25 (FRI)                                                     
+Christmas Day (Rwanda)                                                          
+                                                                                
+         2 2026-12-26 (SAT)                                                     
+Boxing Day (Rwanda)                                                             
+                                                                                
+         3 2027-01-01 (FRI)                                                     
+New Year's Day (Upcoming Month Holiday)                                         
+                                                                                
+
+HOLIDAY_ID HOLIDAY_DT                                                           
+---------- -------------------------                                            
+HOLIDAY_NAME                                                                    
+--------------------------------------------------------------------------------
+         4 2027-01-02 (SAT)                                                     
+Day After New Year (Upcoming Month Holiday)                                     
+                                                                                
+         5 2027-02-01 (MON)                                                     
+National Heroes' Day (Rwanda)                                                   
+                                                                                
+
+
+Procedure created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+No errors.
+No errors.
+No errors.
+
+Trigger created.
+
+No errors.
+====================================================================
+Phase VI - SQL Trace: TX1 (Row-by-Row) vs TX2 (Indexed + FORALL)
+====================================================================
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+Session altered.
+
+
+Session altered.
+
+[TX1] Row-by-row updates completed: 90 rows.                                                                                                                                        
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+Session altered.
+
+
+Session altered.
+
+[TX2] Bulk FORALL updates completed: 12 rows.                                                                                                                                       
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+====================================================================
+Trace File Location (Run TKPROF on the *_CIMERWA_TX1_SINGLE.trc and
+*_CIMERWA_TX2_BULK.trc files in the Diag Trace directory below)
+====================================================================
+
+Diagnostic Item           Path                                                                                                                                                      
+------------------------- --------------------------------------------------------------------------------------------------------------                                            
+Diag Trace                C:\APP\DUSHI\PRODUCT\26AI\diag\rdbms\free\free\trace                                                                                                      
+Default Trace File        C:\APP\DUSHI\PRODUCT\26AI\diag\rdbms\free\free\trace\free_ora_9640_CIMERWA_TX2_BULK.trc                                                                   
+
+====================================================================
+Phase VI - Access Control: Creating Least-Privilege User cimerwa_clerk
+====================================================================
+
+PL/SQL procedure successfully completed.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+Least-privilege user CIMERWA_CLERK created with SELECT only on VW_DISPATCH_CUSTODY_REPORT.
+====================================================================
+Phase VI - SQL Injection Prevention Procedures
+====================================================================
+
+Procedure created.
+
+
+Procedure created.
+
+
+Procedure created.
+
+No errors.
+No errors.
+No errors.
+====================================================================
+Phase VI - Verification Suite (Tests 1 through 7)
+====================================================================
+[PASS] Test 1: Weekday INSERT on DISPATCH_ORDERS (MON 2026-12-14) | Code=-20101 | Msg=ORA-20101: Operation DENIED on DISPATCH_ORDERS (DENIED_WEEKDAY:MON). Employees cannot modify  
+data on weekdays                                                                                                                                                                    
+[PASS] Test 2: Weekday UPDATE on DEALER (MON 2026-12-14) | Code=-20101 | Msg=ORA-20101: Operation DENIED on DEALER (DENIED_WEEKDAY:MON). Employees cannot modify data on weekdays or
+public                                                                                                                                                                              
+[PASS] Test 3: Weekday DELETE on DAILY_SALES (Compound Trigger) | Code=-20101 | Msg=ORA-20101: Operation DENIED on DAILY_SALES (DENIED_WEEKDAY:MON). Employees cannot modify sales  
+on weekdays or                                                                                                                                                                      
+[PASS] Test 4: Weekend INSERT allowed on DISPATCH_ORDERS & DAILY_SALES (SUN 2026-12-13) with no ORA-04091.                                                                          
+[PASS] Test 5: Holiday INSERT denied (2027-01-01 New Year's Day) | Code=-20101 | Msg=ORA-20101: Operation DENIED on DISPATCH_ORDERS (DENIED_HOLIDAY:New Year's Day (Upcoming Month  
+Holiday)). Emplo                                                                                                                                                                    
+[PASS] Test 6: Autonomous SECURITY_AUDIT_LOG persisted 6 new ALLOWED/DENIED records (total=108).                                                                                    
+--- Test 7a: Vulnerable dynamic SQL with payload 'DLR-001'' OR ''1''=''1' ---                                                                                                       
+[VULN ROW 1] DLR-004 - Huye Southern Hardware Ltd                                                                                                                                   
+[VULN ROW 2] DLR-009 - Karongi Western Hardware                                                                                                                                     
+[VULN ROW 3] DLR-010 - Kayonza Agro-Build Depot                                                                                                                                     
+[VULN TOTAL ROWS RETURNED]: 10                                                                                                                                                      
+--- Test 7b: Safe bind + regex procedure with same SQLi payload ---                                                                                                                 
+[PASS] Test 7b: Safe lookup blocked SQLi payload | ORA-20102: SQLi / Invalid input blocked: dealer_id must match pattern DLR-NNN.                                                   
+[PASS] Test 7c: Valid bind lookup succeeded -> Kigali Central Cement Depot (Kigali (Nyarugenge)), DEALER rows=10                                                                    
+
+PL/SQL procedure successfully completed.
+
+====================================================================
+Test 8: Least-Privilege Access Control Check (User: CIMERWA_CLERK)
+====================================================================
+Connected.
+8a. Allowed SELECT on granted view VW_DISPATCH_CUSTODY_REPORT (Expected: 1000 rows):
+
+AUTHORIZED_VIEW_ROWS                                                                                                                                                                
+--------------------                                                                                                                                                                
+                1000                                                                                                                                                                
+
+8b. Blocked SELECT on EMMANUEL_ADMIN.HOLIDAYS (Expected: ORA-00942):
+SELECT COUNT(*) FROM emmanuel_admin.HOLIDAYS
+                                    *
+ERROR at line 1:
+ORA-00942: table or view "EMMANUEL_ADMIN"."HOLIDAYS" does not exist 
+Help: https://docs.oracle.com/error-help/db/ora-00942/ 
+
+
+8c. Blocked SELECT on EMMANUEL_ADMIN.SECURITY_AUDIT_LOG (Expected: ORA-00942):
+SELECT COUNT(*) FROM emmanuel_admin.SECURITY_AUDIT_LOG
+                                    *
+ERROR at line 1:
+ORA-00942: table or view "EMMANUEL_ADMIN"."SECURITY_AUDIT_LOG" does not exist 
+Help: https://docs.oracle.com/error-help/db/ora-00942/ 
+
+
+8d. Blocked DELETE on EMMANUEL_ADMIN.DEALER (Expected: ORA-00942 / ORA-01031):
+DELETE FROM emmanuel_admin.DEALER WHERE dealer_id = 'DLR-001'
+                           *
+ERROR at line 1:
+ORA-00942: table or view "EMMANUEL_ADMIN"."DEALER" does not exist 
+Help: https://docs.oracle.com/error-help/db/ora-00942/ 
+
+
+Reconnecting as EMMANUEL_ADMIN...
+Connected.
+[PASS] Test 8 complete: Least-privilege user blocked from sensitive tables and DML.
+====================================================================
+Audit Query 1: Security Attempts Summary (ALLOWED vs DENIED)
+====================================================================
+
+User               Table              Operation  Result     Attempts                                                                                                                
+------------------ ------------------ ---------- ---------- --------                                                                                                                
+EMMANUEL_ADMIN     DAILY_SALES        DELETE     DENIED            1                                                                                                                
+EMMANUEL_ADMIN     DAILY_SALES        INSERT     ALLOWED           1                                                                                                                
+EMMANUEL_ADMIN     DAILY_SALES        UPDATE     ALLOWED         102                                                                                                                
+EMMANUEL_ADMIN     DEALER             UPDATE     DENIED            1                                                                                                                
+EMMANUEL_ADMIN     DISPATCH_ORDERS    INSERT     ALLOWED           1                                                                                                                
+EMMANUEL_ADMIN     DISPATCH_ORDERS    INSERT     DENIED            2                                                                                                                
+
+6 rows selected.
+
+====================================================================
+Audit Query 2: Detailed Security Audit Trail (Latest 30 Entries)
+====================================================================
+
+    ID User               Timestamp           Table              Operation  Result     Effective Date   Reason / Rule Message                                                       
+------ ------------------ ------------------- ------------------ ---------- ---------- ---------------- ----------------------------------------------------                        
+   108 EMMANUEL_ADMIN     2026-12-13 23:12:23 DISPATCH_ORDERS    INSERT     DENIED     2027-01-01 (FRI) Blocked INSERT on DISPATCH_ORDERS: DENIED_HOLIDAY:Ne                        
+                                                                                                        w Year's Day (Upcoming Month Holiday)                                       
+                                                                                                                                                                                    
+   107 EMMANUEL_ADMIN     2026-12-13 23:12:23 DAILY_SALES        INSERT     ALLOWED    2026-12-13 (SUN) Compound trigger permitted INSERT (1 row(s); dealer                         
+                                                                                                        total tx=105).                                                              
+                                                                                                                                                                                    
+   106 EMMANUEL_ADMIN     2026-12-13 23:12:23 DISPATCH_ORDERS    INSERT     ALLOWED    2026-12-13 (SUN) Permitted INSERT on DISPATCH_ORDERS on non-holiday w                        
+                                                                                                        eekend.                                                                     
+                                                                                                                                                                                    
+   105 EMMANUEL_ADMIN     2026-12-13 23:12:23 DAILY_SALES        DELETE     DENIED     2026-12-14 (MON) Compound trigger blocked DELETE on DAILY_SALES: DENI                        
+                                                                                                        ED_WEEKDAY:MON                                                              
+                                                                                                                                                                                    
+   104 EMMANUEL_ADMIN     2026-12-13 23:12:23 DEALER             UPDATE     DENIED     2026-12-14 (MON) Blocked UPDATE on DEALER: DENIED_WEEKDAY:MON                                
+   103 EMMANUEL_ADMIN     2026-12-13 23:12:23 DISPATCH_ORDERS    INSERT     DENIED     2026-12-14 (MON) Blocked INSERT on DISPATCH_ORDERS: DENIED_WEEKDAY:MO                        
+                                                                                                        N                                                                           
+                                                                                                                                                                                    
+   102 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=104).                                                              
+                                                                                                                                                                                    
+   101 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=104).                                                              
+                                                                                                                                                                                    
+   100 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=104).                                                              
+                                                                                                                                                                                    
+    99 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=104).                                                              
+                                                                                                                                                                                    
+    98 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=104).                                                              
+                                                                                                                                                                                    
+    97 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=104).                                                              
+                                                                                                                                                                                    
+    96 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=104).                                                              
+                                                                                                                                                                                    
+    95 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=104).                                                              
+                                                                                                                                                                                    
+    94 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=104).                                                              
+                                                                                                                                                                                    
+    93 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=104).                                                              
+                                                                                                                                                                                    
+    92 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=104).                                                              
+                                                                                                                                                                                    
+    91 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=104).                                                              
+                                                                                                                                                                                    
+    90 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=99).                                                               
+                                                                                                                                                                                    
+    89 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=105).                                                              
+                                                                                                                                                                                    
+    88 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=128).                                                              
+                                                                                                                                                                                    
+    87 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=93).                                                               
+                                                                                                                                                                                    
+    86 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=104).                                                              
+                                                                                                                                                                                    
+    85 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=128).                                                              
+                                                                                                                                                                                    
+    84 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=104).                                                              
+                                                                                                                                                                                    
+    83 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=93).                                                               
+                                                                                                                                                                                    
+    82 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=99).                                                               
+                                                                                                                                                                                    
+    81 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=99).                                                               
+                                                                                                                                                                                    
+    80 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=105).                                                              
+                                                                                                                                                                                    
+    79 EMMANUEL_ADMIN     2026-12-13 23:12:18 DAILY_SALES        UPDATE     ALLOWED    2026-12-13 (SUN) Compound trigger permitted UPDATE (1 row(s); dealer                         
+                                                                                                        total tx=99).                                                               
+                                                                                                                                                                                    
+
+30 rows selected.
+
+====================================================================
+Audit Query 3: Denied DML Violations Only
+====================================================================
+
+    ID User               Table              Operation  Effective Date   Reason / Rule Message                                                                                      
+------ ------------------ ------------------ ---------- ---------------- ----------------------------------------------------                                                       
+   108 EMMANUEL_ADMIN     DISPATCH_ORDERS    INSERT     2027-01-01 (FRI) Blocked INSERT on DISPATCH_ORDERS: DENIED_HOLIDAY:Ne                                                       
+                                                                         w Year's Day (Upcoming Month Holiday)                                                                      
+                                                                                                                                                                                    
+   105 EMMANUEL_ADMIN     DAILY_SALES        DELETE     2026-12-14 (MON) Compound trigger blocked DELETE on DAILY_SALES: DENI                                                       
+                                                                         ED_WEEKDAY:MON                                                                                             
+                                                                                                                                                                                    
+   104 EMMANUEL_ADMIN     DEALER             UPDATE     2026-12-14 (MON) Blocked UPDATE on DEALER: DENIED_WEEKDAY:MON                                                               
+   103 EMMANUEL_ADMIN     DISPATCH_ORDERS    INSERT     2026-12-14 (MON) Blocked INSERT on DISPATCH_ORDERS: DENIED_WEEKDAY:MO                                                       
+                                                                         N                                                                                                          
+                                                                                                                                                                                    
+
+
+Object Name                        Type                 Status                                                                                                                      
+---------------------------------- -------------------- ----------                                                                                                                  
+FN_CALCULATE_REVENUE_GAP           FUNCTION             VALID                                                                                                                       
+FN_CALCULATE_STOCK_GAP             FUNCTION             VALID                                                                                                                       
+FN_CHECK_DML_RESTRICTION           FUNCTION             VALID                                                                                                                       
+FN_GET_OFFICIAL_BAG_PRICE          FUNCTION             VALID                                                                                                                       
+FN_VALIDATE_SALE_PRICE             FUNCTION             VALID                                                                                                                       
+PKG_CIMERWA_RECONCILIATION         PACKAGE              VALID                                                                                                                       
+PKG_SECURITY_CTX                   PACKAGE              VALID                                                                                                                       
+PKG_CIMERWA_RECONCILIATION         PACKAGE BODY         VALID                                                                                                                       
+PKG_SECURITY_CTX                   PACKAGE BODY         VALID                                                                                                                       
+SP_LOG_SECURITY_AUDIT              PROCEDURE            VALID                                                                                                                       
+SP_RECONCILE_DEALER_MONTH          PROCEDURE            VALID                                                                                                                       
+SP_RECORD_DAILY_SALE               PROCEDURE            VALID                                                                                                                       
+SP_RECORD_DISPATCH_ORDER           PROCEDURE            VALID                                                                                                                       
+SP_RECORD_STOCK_RECEIPT            PROCEDURE            VALID                                                                                                                       
+SP_SAFE_DEALER_LOOKUP              PROCEDURE            VALID                                                                                                                       
+SP_SAFE_TABLE_ROW_COUNT            PROCEDURE            VALID                                                                                                                       
+SP_VULNERABLE_DEALER_LOOKUP        PROCEDURE            VALID                                                                                                                       
+TRG_COMPOUND_DAILY_SALES_GUARD     TRIGGER              VALID                                                                                                                       
+TRG_RESTRICT_DEALER_DML            TRIGGER              VALID                                                                                                                       
+TRG_RESTRICT_DISPATCH_DML          TRIGGER              VALID                                                                                                                       
+TRG_RESTRICT_RECEIPTS_DML          TRIGGER              VALID                                                                                                                       
+
+21 rows selected.
+
+
+TOTAL_COMPILE_ERRORS                                                                                                                                                                
+--------------------                                                                                                                                                                
+                   0                                                                                                                                                                
+
+============================================================================
+PHASE VI MASTER EXECUTION COMPLETE
+============================================================================
